@@ -15,7 +15,7 @@
         "menu"
     ],
     "author": "exc-D inc. <info@dixlase.org>",
-    "license": "GPL-3.0",
+    "license": "GPL-3.0-or-later",
     "dependencies": {
         "sortablejs": "^1.15.7"
     },
