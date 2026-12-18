@@ -5,6 +5,25 @@ All notable changes to the Dixlase Menus plugin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this plugin follows Semantic Versioning.
 
+## [0.1.14] — 2026-12-18
+
+Version 0.1.14 is named by the maintainer; it collects every change since 0.1.13 (#78, #79, #80, #81, #82, #85).
+
+### Changed
+
+- The plugin is licensed under the GNU General Public License version 3, without "or later". The
+  source headers and the license fields in the manifests now say `GPL-3.0-only`; the text of
+  `LICENSE` is unchanged (#85).
+
+### Development
+
+- Vite is updated to 8.3.7 for CVE-2026-140097, which concerns a development server exposed to the
+  network (#82).
+- The deploy workflow deploys a released tag rather than a merge, and reconciles the recorded versions
+  afterwards (#80, #81).
+- CI tests the newest LTS and the supported floor of MySQL and MariaDB (#78), and `.phpunit.result.cache`
+  is no longer tracked (#79).
+
 ## [0.1.13] — 2026-11-09
 
 ### Development
