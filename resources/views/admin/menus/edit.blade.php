@@ -681,7 +681,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                     icon="fas fa-plus"
                     xShow="addItemActiveTab === 'custom_url'"
                     xClick="addCustomUrl()"
-                    xBind:disabled="!customUrl.label || !customUrl.url"
+                    xDisabled="!customUrl.label || !customUrl.url"
                     class="mx-2"
                 >{{ __('dixlase-menus::admin.menus.edit.add_to_menu') }}</x-form-button>
 
@@ -692,7 +692,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                     icon="fas fa-plus"
                     xShow="addItemActiveTab === 'menu_group'"
                     xClick="addMenuGroup()"
-                    xBind:disabled="!menuGroupLabel"
+                    xDisabled="!menuGroupLabel"
                     class="mx-2"
                 >{{ __('dixlase-menus::admin.menus.edit.add_to_menu') }}</x-form-button>
 
@@ -704,7 +704,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                             variant="primary"
                             icon="fas fa-plus"
                             xClick="addSelectedItems(source.type)"
-                            xBind:disabled="!selectedItems[source.type] || selectedItems[source.type].size === 0"
+                            xDisabled="!selectedItems[source.type] || selectedItems[source.type].size === 0"
                             class="mx-2"
                         >{{ __('dixlase-menus::admin.menus.edit.add_to_menu') }}</x-form-button>
                     </div>
