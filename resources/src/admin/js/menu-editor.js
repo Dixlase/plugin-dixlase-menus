@@ -282,6 +282,14 @@ document.addEventListener('alpine:init', () => {
     },
 
     /**
+     * The items as one string, for the hidden field that lets core's
+     * unsaved-changes guard notice an item change (#90).
+     */
+    itemsSnapshot() {
+        return JSON.stringify(this.items);
+    },
+
+    /**
      * Get the current target depth where a new item would be inserted
      * (depth of the parent + 1, or 0 for root)
      */

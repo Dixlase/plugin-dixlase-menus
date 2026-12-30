@@ -311,6 +311,11 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         <form id="menu-form" x-ref="menuForm" action="{{ route('dixlase-menus::admin.menus.update', $menu->id) }}" method="POST" @submit.prevent>
             @csrf
             @method('PUT')
+            {{-- The items live in menuEditor, outside this form, and are saved
+                 separately by saveAll(). Mirroring them here lets core's
+                 unsaved-changes guard see an item change (#90). The update
+                 request does not validate this field, so it is not stored. --}}
+            <input type="hidden" name="items_snapshot" :value="itemsSnapshot()">
 
             <!-- 基本情報 -->
             <div>
