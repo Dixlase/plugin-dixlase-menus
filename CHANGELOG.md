@@ -5,6 +5,21 @@ All notable changes to the Dixlase Menus plugin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this plugin follows Semantic Versioning.
 
+## [0.1.15] — 2026-12-31
+
+Version 0.1.15 is named by the maintainer; it collects every change since 0.1.14 (#89, #92, #93).
+
+### Changed
+
+- The menu list, create and edit screens work under the strict (CSP) Alpine build: the logic of the add
+  item modal and the list moves into registered components, so the screens keep working when core
+  switches to that build (#89).
+
+### Fixed
+
+- Leaving the menu edit screen with unsaved item changes now asks first, as every other screen does (#92).
+- The "Add to menu" buttons in the add item modal stay disabled until there is something to add (#93).
+
 ## [0.1.14] — 2026-12-18
 
 Version 0.1.14 is named by the maintainer; it collects every change since 0.1.13 (#78, #79, #80, #81, #82, #85).
