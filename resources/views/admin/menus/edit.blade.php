@@ -491,7 +491,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 variant="danger"
                 :label="__('common.delete')"
                 icon="fas fa-trash-alt"
-                @click="openModal('delete-menu-modal')"
+                @click="$openModal('delete-menu-modal')"
             />
         </div>
     </x-admin.right-sidebar>
@@ -500,7 +500,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
          class="modal"
          x-show="addItemModalOpen"
          x-cloak
-         @keydown.escape.window="if (addItemModalOpen) addItemModalOpen = false"
+         @keydown.escape.window="addItemModalOpen = false"
          x-transition:enter="transition ease-out duration-300"
          x-transition:enter-start="opacity-0"
          x-transition:enter-end="opacity-100"
@@ -530,13 +530,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 <div x-show="addItemParentIndex !== null && items[addItemParentIndex]"
                      class="mx-6 mb-3 px-3 py-2 bg-indigo-50 dark:bg-indigo-900/30 rounded-md text-sm text-indigo-700 dark:text-indigo-300">
                     <i class="fas fa-level-down-alt mr-1"></i>
-                    <span x-text="(() => {
-                        if (addItemParentIndex === null || !items[addItemParentIndex]) return '';
-                        if (addItemChildIndex !== null && items[addItemParentIndex].children && items[addItemParentIndex].children[addItemChildIndex]) {
-                            return items[addItemParentIndex].children[addItemChildIndex].label;
-                        }
-                        return items[addItemParentIndex].label;
-                    })()"></span>
+                    <span x-text="addItemParentLabel()"></span>
                     {{ __('dixlase-menus::admin.menus.edit.add_child_hint') }}
                 </div>
 
@@ -555,9 +549,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                         </button>
 
                         <!-- プロバイダータブ（動的） -->
-                        <template x-for="source in linkSources.filter(s => s.hasItems)" :key="'modal-tab-' + source.type">
+                        <template x-for="source in providerSources()" :key="'modal-tab-' + source.type">
                             <button type="button"
-                                    @click="addItemActiveTab = source.type; if (!sourceItems[source.type]) loadSourceItems(source.type)"
+                                    @click="selectSourceTab(source.type)"
                                     :class="addItemActiveTab === source.type
                                         ? 'border-indigo-500 text-indigo-600 dark:text-indigo-400'
                                         : 'border-transparent text-gray-500 dark:text-gray-400 hover:border-gray-300 hover:text-gray-700 dark:hover:text-gray-300'"
@@ -622,12 +616,12 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                     </div>
 
                     <!-- プロバイダーコンテンツ（動的） -->
-                    <template x-for="source in linkSources.filter(s => s.hasItems)" :key="'modal-content-' + source.type">
+                    <template x-for="source in providerSources()" :key="'modal-content-' + source.type">
                         <div x-show="addItemActiveTab === source.type" class="space-y-3">
                             <!-- 検索 -->
                             <input type="text"
                                    :value="sourceSearch[source.type] || ''"
-                                   @input.debounce.300ms="sourceSearch[source.type] = $event.target.value; searchSourceItems(source.type)"
+                                   @input.debounce.300ms="searchSource(source.type, $event)"
                                    placeholder="{{ __('dixlase-menus::admin.menus.edit.search_items') }}"
                                    class="block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
 
@@ -698,7 +692,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 >{{ __('dixlase-menus::admin.menus.edit.add_to_menu') }}</x-form-button>
 
                 <!-- プロバイダー追加ボタン -->
-                <template x-for="source in linkSources.filter(s => s.hasItems)" :key="'modal-btn-' + source.type">
+                <template x-for="source in providerSources()" :key="'modal-btn-' + source.type">
                     <div x-show="addItemActiveTab === source.type" class="inline-block">
                         <x-form-button
                             type="button"

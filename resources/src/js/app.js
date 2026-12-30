@@ -61,6 +61,18 @@ document.addEventListener('alpine:init', () => {
          */
         get isAuto() {
             return this.placementType === 'auto';
+        },
+
+        /**
+         * Disable the location select inside el unless placement is auto.
+         * Run from x-effect: the strict (CSP) Alpine build cannot assign a
+         * DOM property from a directive (#88).
+         */
+        syncLocationSelect(el) {
+            const select = el.querySelector('select');
+            if (select) {
+                select.disabled = !this.isAuto;
+            }
         }
     }));
 });

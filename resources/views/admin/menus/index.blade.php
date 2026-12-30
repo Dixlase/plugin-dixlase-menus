@@ -32,7 +32,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 @section('title', __('dixlase-menus::admin.menus.index.heading'))
 
 @section('content')
-<div class="max-w-7xl mx-auto menu-list-container" x-data="{ deleteMenuName: '', deleteFormAction: '' }">
+<div class="max-w-7xl mx-auto menu-list-container" x-data="menuList">
     <!-- ヘッダーアクション -->
     <div class="flex justify-end items-center mb-6">
         <x-form-button
@@ -165,7 +165,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                                     <!-- 削除 -->
                                     <button type="button"
                                             class="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300"
-                                            @click="deleteMenuName = '{{ addslashes($menu->name) }}'; deleteFormAction = '{{ route('dixlase-menus::admin.menus.destroy', $menu->id) }}'; openModal('delete-menu-modal')"
+                                            data-menu-name="{{ $menu->name }}"
+                                            data-delete-action="{{ route('dixlase-menus::admin.menus.destroy', $menu->id) }}"
+                                            @click="confirmDelete($el)"
                                             title="{{ __('common.delete') }}">
                                         <i class="fas fa-trash-alt w-5 h-5"></i>
                                     </button>
