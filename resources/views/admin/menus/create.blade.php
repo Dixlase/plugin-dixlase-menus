@@ -171,7 +171,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                         </div>
 
                         <!-- 表示位置 -->
-                        <div x-effect="$el.querySelector('select').disabled = !isAuto"
+                        <div x-effect="syncLocationSelect($el)"
                              :class="{ 'opacity-50': !isAuto }">
                             <x-form-label for="location">
                                 {{ __('dixlase-menus::admin.menus.create.location') }}

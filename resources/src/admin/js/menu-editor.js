@@ -236,6 +236,51 @@ document.addEventListener('alpine:init', () => {
         this.addItemModalOpen = true;
     },
 
+    /*
+     * The methods below hold logic the add item modal used to write in its
+     * directives. The strict (CSP) Alpine build evaluates a directive with
+     * its own parser, which refuses arrow functions, `if` and several
+     * statements in one expression (#88).
+     */
+
+    /**
+     * Link sources that have items to offer, one tab each in the modal.
+     */
+    providerSources() {
+        return this.linkSources.filter((source) => source.hasItems);
+    },
+
+    /**
+     * Label of the item a new item will be added under, or '' at the root.
+     */
+    addItemParentLabel() {
+        const parent = this.addItemParentIndex === null ? null : this.items[this.addItemParentIndex];
+        if (!parent) {
+            return '';
+        }
+        const child = this.addItemChildIndex === null || !parent.children
+            ? null
+            : parent.children[this.addItemChildIndex];
+
+        return child ? child.label : parent.label;
+    },
+
+    /**
+     * Switch the modal to a provider's tab, loading its items the first time.
+     */
+    selectSourceTab(sourceType) {
+        this.addItemActiveTab = sourceType;
+        this.loadSourceItems(sourceType);
+    },
+
+    /**
+     * Search a provider's items with the text typed in its search box.
+     */
+    searchSource(sourceType, event) {
+        this.sourceSearch[sourceType] = event.target.value;
+        this.searchSourceItems(sourceType);
+    },
+
     /**
      * Get the current target depth where a new item would be inserted
      * (depth of the parent + 1, or 0 for root)

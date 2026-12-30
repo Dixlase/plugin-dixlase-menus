@@ -68,3 +68,22 @@ document.addEventListener('DOMContentLoaded', () => {
         new MenuList();
     }
 });
+
+/*
+ * The delete button used to set two values and open the modal from its
+ * directive. The strict (CSP) Alpine build allows one expression per
+ * directive and cannot reach window.openModal, so the work lives here (#88).
+ * The menu's name and delete URL come from data attributes on the button.
+ */
+document.addEventListener('alpine:init', () => {
+    Alpine.data('menuList', () => ({
+        deleteMenuName: '',
+        deleteFormAction: '',
+
+        confirmDelete(button) {
+            this.deleteMenuName = button.dataset.menuName;
+            this.deleteFormAction = button.dataset.deleteAction;
+            this.$openModal('delete-menu-modal');
+        },
+    }));
+});
