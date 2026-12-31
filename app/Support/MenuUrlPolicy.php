@@ -40,7 +40,8 @@ namespace Plugins\DixlaseMenus\App\Support;
  * URL. Refused: any other scheme, and `//host` (no scheme, but it leaves the
  * origin). Control characters and whitespace are stripped before the scheme is
  * read, because browsers ignore them inside one -- `java\tscript:` navigates
- * just like `javascript:`.
+ * just like `javascript:`. Browsers also read `\` as `/` in an http(s) URL, so
+ * `\\host`, `/\host` and `\/host` leave the origin the same way `//host` does.
  *
  * Shared by the menu editor's /sync path (MenuService) and the item store /
  * update Form Requests, so every way of saving an item applies the same rule.
@@ -57,7 +58,7 @@ final class MenuUrlPolicy
 
         $forSchemeCheck = preg_replace('/[\x00-\x20]/', '', trim($url)) ?? '';
 
-        if (str_starts_with($forSchemeCheck, '//')) {
+        if (str_starts_with(str_replace('\\', '/', $forSchemeCheck), '//')) {
             return false;
         }
 
