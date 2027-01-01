@@ -63,6 +63,12 @@ class MenuUrlSchemeGuardTest extends TestCase
             // Carries no scheme, but is not site-relative either: it inherits
             // the page scheme and leaves the origin.
             'protocol relative' => ['//evil.example.com'],
+            // Browsers read a backslash as a slash in an http(s) URL, so each
+            // of these is the same protocol-relative link.
+            'two backslashes' => ['\\\\evil.example.com'],
+            'slash then backslash' => ['/\\evil.example.com'],
+            'backslash then slash' => ['\\/evil.example.com'],
+            'backslashes after whitespace' => [" \t\\\\evil.example.com"],
         ];
     }
 
@@ -84,6 +90,8 @@ class MenuUrlSchemeGuardTest extends TestCase
             'fragment' => ['#top'],
             'query only' => ['?page=2'],
             'relative path' => ['contact'],
+            // A backslash further in stays on the site.
+            'backslash inside a path' => ['/docs\\guide'],
             'https' => ['https://example.com/path?a=1#b'],
             'http' => ['http://example.com'],
             'mailto' => ['mailto:someone@example.com'],
