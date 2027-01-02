@@ -39,6 +39,7 @@ use App\Traits\AdminLoggedInTrait;
 use Plugins\DixlaseMenus\App\Contracts\Repositories\MenuItemRepositoryInterface;
 use Plugins\DixlaseMenus\App\Contracts\Repositories\MenuRepositoryInterface;
 use Plugins\DixlaseMenus\App\Contracts\Repositories\MenuSettingRepositoryInterface;
+use Plugins\DixlaseMenus\App\Http\Controllers\Concerns\AuthorizesMenuActions;
 use Plugins\DixlaseMenus\App\Services\MenuLinkSourceManager;
 use Plugins\DixlaseMenus\App\Services\MenuService;
 use Plugins\DixlaseMenus\App\Http\Requests\AdminMenuItemStoreRequest;
@@ -51,6 +52,7 @@ class AdminMenuItemController extends Controller
 {
     use AdminInterfaceTrait;
     use AdminLoggedInTrait;
+    use AuthorizesMenuActions;
 
     /**
      * コンストラクタ
@@ -62,6 +64,18 @@ class AdminMenuItemController extends Controller
         private MenuLinkSourceManager $linkSourceManager,
         private MenuService $menuService
     ) {
+        $this->authorizeMenuActions([
+            'getItems' => 'menus.items',
+            'syncItems' => 'menus.items',
+            'create' => 'menus.items',
+            'store' => 'menus.items',
+            'updateOrder' => 'menus.items',
+            'edit' => 'menus.items',
+            'update' => 'menus.items',
+            'destroy' => 'menus.items',
+            'move' => 'menus.items',
+        ]);
+
         $this->initialize();
         $this->initializeAfterLogin();
     }

@@ -39,6 +39,7 @@ use Plugins\DixlaseMenus\App\Contracts\Repositories\MenuRepositoryInterface;
 use Plugins\DixlaseMenus\App\Contracts\Repositories\MenuSettingRepositoryInterface;
 use Plugins\DixlaseMenus\App\Enums\MenuLocation;
 use Plugins\DixlaseMenus\App\Enums\PlacementType;
+use Plugins\DixlaseMenus\App\Http\Controllers\Concerns\AuthorizesMenuActions;
 use Plugins\DixlaseMenus\App\Http\Requests\AdminMenuStoreRequest;
 use Plugins\DixlaseMenus\App\Http\Requests\AdminMenuUpdateRequest;
 
@@ -49,6 +50,7 @@ class AdminMenuController extends Controller
 {
     use AdminInterfaceTrait;
     use AdminLoggedInTrait;
+    use AuthorizesMenuActions;
 
     /**
      * コンストラクタ
@@ -57,6 +59,16 @@ class AdminMenuController extends Controller
         private MenuRepositoryInterface $menuRepository,
         private MenuSettingRepositoryInterface $settingRepository
     ) {
+        $this->authorizeMenuActions([
+            'index' => 'menus.index',
+            'create' => 'menus.create',
+            'store' => 'menus.store',
+            'edit' => 'menus.edit',
+            'update' => 'menus.update',
+            'destroy' => 'menus.destroy',
+            'restore' => 'menus.restore',
+        ]);
+
         $this->initialize();
         $this->initializeAfterLogin();
     }
