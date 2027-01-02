@@ -97,6 +97,10 @@ class DixlaseMenusServiceProvider extends ServiceProvider
         // 翻訳ファイルの登録
         $this->loadTranslationsFrom(__DIR__.'/../../lang', 'dixlase-menus');
 
+        // Core's role settings screen looks up the labels of permission keys
+        // that are not in the navigation under `<name>-plugin::permissions.*`.
+        $this->loadTranslationsFrom(__DIR__.'/../../lang', 'menus-plugin');
+
         // Migrations are deliberately NOT registered here. They are applied by
         // PluginMigrator (dls:plugin:install / dls:plugin:update) and recorded in
         // the dedicated dls_plugin_migrations ledger. Registering them with the

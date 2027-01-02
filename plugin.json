@@ -91,7 +91,15 @@
     "permissions": {
         "database": {
             "own_tables": true,
-            "core_tables": []
+            "core_tables": [],
+            "core_tables_read": [
+                "role_permission_overrides",
+                "custom_role_permission_overrides"
+            ],
+            "core_tables_write": [
+                "role_permission_overrides",
+                "custom_role_permission_overrides"
+            ]
         },
         "storage": {
             "own_directory": false,
@@ -123,10 +131,12 @@
             "register_blade_directives": true,
             "modify_routes": false
         },
-        "_optional": [],
+        "_optional": [
+            "database.core_tables_write"
+        ],
         "_notes": {
-            "ja": "",
-            "en": ""
+            "ja": "マイグレーションが、メニューの画面に保存済みの権限の制限を role_permission_overrides と custom_role_permission_overrides の新しいキーに引き継ぐ。書き込みは insertOrIgnore で行うため、コアの検出には現れない。",
+            "en": "A migration carries restrictions saved for the menu screens over to the new keys in role_permission_overrides and custom_role_permission_overrides. It writes with insertOrIgnore, which core's detection does not see."
         }
     },
     "files": {

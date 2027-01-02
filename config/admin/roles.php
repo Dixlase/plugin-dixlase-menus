@@ -41,6 +41,14 @@ use App\Enums\MemberRole;
  * Structure follows the same nested format as config/admin/navigation.php.
  * Menu management is an administrator-level operation (matches the
  * navigation `can => admin` gate).
+ *
+ * Core judges a request by its route name after `admin.` and uses the longest
+ * key declared here that the name starts with; a route with no such key falls
+ * back to ADMIN and ignores the role settings. So every route in
+ * routes/admin.php needs a key: its own name, or a prefix of it such as
+ * `menus.items`. The controllers check the same keys
+ * (Concerns\AuthorizesMenuActions), and RoutePermissionKeyTest fails when a
+ * route has none.
  */
 
 return [
@@ -53,6 +61,36 @@ return [
                     'view_roles' => MemberRole::ADMIN->value,
                 ],
                 'create' => [
+                    'access_roles' => MemberRole::ADMIN->value,
+                    'view_roles' => MemberRole::ADMIN->value,
+                ],
+                'store' => [
+                    'access_roles' => MemberRole::ADMIN->value,
+                    'view_roles' => MemberRole::ADMIN->value,
+                ],
+                'edit' => [
+                    'access_roles' => MemberRole::ADMIN->value,
+                    'view_roles' => MemberRole::ADMIN->value,
+                ],
+                'update' => [
+                    'access_roles' => MemberRole::ADMIN->value,
+                    'view_roles' => MemberRole::ADMIN->value,
+                ],
+                'destroy' => [
+                    'access_roles' => MemberRole::ADMIN->value,
+                    'view_roles' => MemberRole::ADMIN->value,
+                ],
+                'restore' => [
+                    'access_roles' => MemberRole::ADMIN->value,
+                    'view_roles' => MemberRole::ADMIN->value,
+                ],
+                // Every menus.items.* route
+                'items' => [
+                    'access_roles' => MemberRole::ADMIN->value,
+                    'view_roles' => MemberRole::ADMIN->value,
+                ],
+                // Every menus.link-sources.* route (the pages offered when adding an item)
+                'link-sources' => [
                     'access_roles' => MemberRole::ADMIN->value,
                     'view_roles' => MemberRole::ADMIN->value,
                 ],

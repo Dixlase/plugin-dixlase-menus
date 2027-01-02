@@ -36,6 +36,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Traits\AdminInterfaceTrait;
 use App\Traits\AdminLoggedInTrait;
+use Plugins\DixlaseMenus\App\Http\Controllers\Concerns\AuthorizesMenuActions;
 use Plugins\DixlaseMenus\App\Services\MenuLinkSourceManager;
 
 /**
@@ -47,10 +48,16 @@ class AdminMenuLinkSourceController extends Controller
 {
     use AdminInterfaceTrait;
     use AdminLoggedInTrait;
+    use AuthorizesMenuActions;
 
     public function __construct(
         private MenuLinkSourceManager $linkSourceManager,
     ) {
+        $this->authorizeMenuActions([
+            'index' => 'menus.link-sources',
+            'items' => 'menus.link-sources',
+        ]);
+
         $this->initialize();
         $this->initializeAfterLogin();
     }
